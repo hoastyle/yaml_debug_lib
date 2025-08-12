@@ -382,10 +382,42 @@ public:
    */
   DebugNode operator[](const std::string &key) const {
     std::string new_path = path_.empty() ? key : (path_ + "." + key);
-    DebugNode result(node_[key], new_path, file_.c_str(), line_);
+    
+    // 使用非修改性访问避免意外修改原节点
+    YAML::Node child_node;
+    bool key_exists = false;
+    
+    if (node_.IsMap()) {
+      // 对于Map类型，安全地检查键是否存在
+      for (auto it = node_.begin(); it != node_.end(); ++it) {
+        if (it->first.as<std::string>() == key) {
+          child_node = it->second;
+          key_exists = true;
+          break;
+        }
+      }
+    } else if (node_.IsSequence()) {
+      // 对于序列类型，检查是否为数字索引
+      try {
+        size_t index = std::stoul(key);
+        if (index < node_.size()) {
+          child_node = node_[index];
+          key_exists = true;
+        }
+      } catch (...) {
+        // 非数字索引，忽略
+      }
+    }
+    
+    if (!key_exists) {
+      // 创建一个未定义的节点
+      child_node = YAML::Node(YAML::NodeType::Undefined);
+    }
+    
+    DebugNode result(child_node, new_path, file_.c_str(), line_);
 
     // 检查节点是否存在
-    if (!node_[key].IsDefined()) {
+    if (!key_exists || !child_node.IsDefined()) {
       result.record_access_issue(key, "undefined",
                                  "访问了不存在的配置节点: " + key);
     }
@@ -398,14 +430,27 @@ public:
    */
   DebugNode operator[](int index) const {
     std::string new_path = path_ + "[" + std::to_string(index) + "]";
-    DebugNode result(node_[index], new_path, file_.c_str(), line_);
+    
+    // 使用安全的序列访问
+    YAML::Node child_node;
+    bool index_valid = false;
+    
+    if (node_.IsSequence() && index >= 0 && index < static_cast<int>(node_.size())) {
+      child_node = node_[index];
+      index_valid = true;
+    } else {
+      // 创建一个未定义的节点
+      child_node = YAML::Node(YAML::NodeType::Undefined);
+    }
+    
+    DebugNode result(child_node, new_path, file_.c_str(), line_);
 
     // 检查序列访问的有效性
     if (!node_.IsSequence()) {
       result.record_access_issue(std::to_string(index), "type_mismatch",
                                  "尝试对非序列节点使用索引访问", "Sequence",
                                  node_type_name(node_.Type()));
-    } else if (index < 0 || index >= static_cast<int>(node_.size())) {
+    } else if (!index_valid) {
       result.record_access_issue(
           std::to_string(index), "out_of_range",
           "索引超出范围 (size=" + std::to_string(node_.size()) +

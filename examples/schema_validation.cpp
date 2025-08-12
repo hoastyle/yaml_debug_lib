@@ -170,8 +170,15 @@ bool validate_config_section(const YamlDebug::DebugNode &config,
     return false;
   }
 
+  // 确保传递给 validate_schema 的是正确的节点
+  auto section_node = config[section_name];
+  if (!section_node.IsDefined() || !section_node.IsMap()) {
+    std::cout << "❌ " << section_name << " 配置段格式错误" << std::endl;
+    return false;
+  }
+
   bool is_valid =
-      YamlDebug::ConfigScanner::validate_schema(config[section_name], schema);
+      YamlDebug::ConfigScanner::validate_schema(section_node, schema);
 
   if (is_valid) {
     std::cout << "✅ " << section_name << " 配置验证通过" << std::endl;
