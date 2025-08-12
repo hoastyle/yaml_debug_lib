@@ -427,7 +427,17 @@ cleanup_test_files() {
     if [ "$CLEANUP" = true ]; then
         print_status "清理测试文件..."
         
-        # 清理示例生成的文件
+        # 清理示例生成的文件 (在项目根目录)
+        rm -f test_config.yaml
+        rm -f webapp_config.yaml
+        rm -f valid_config.yaml
+        rm -f invalid_config.yaml
+        rm -f partial_config.yaml
+        rm -f custom_config.yaml
+        rm -f integration_test_config.yaml
+        rm -f test_api.yaml
+        
+        # 清理构建目录中的示例文件
         rm -f "$BUILD_DIR/examples"/*.yaml
         rm -f "$BUILD_DIR/examples"/test_*.yaml
         rm -f "$BUILD_DIR/examples"/*.log
