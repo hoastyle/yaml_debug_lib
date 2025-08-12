@@ -181,7 +181,14 @@ install_files() {
     
     if [ "$DRY_RUN" = true ]; then
         echo "[DRY RUN] 将要执行的安装操作:"
-        echo "  - 头文件: include/ -> $INSTALL_PREFIX/include/"
+        echo "  - 头文件目标位置: $INSTALL_PREFIX/include/"
+        echo "  - 将安装的头文件:"
+        for header_file in include/*.h; do
+            if [ -f "$header_file" ]; then
+                filename=$(basename "$header_file")
+                echo "    * $filename"
+            fi
+        done
         echo "  - CMake配置: build/yaml_debug_*.cmake -> $INSTALL_PREFIX/lib/cmake/yaml_debug/"
         echo "  - 文档: README.md, LICENSE -> $INSTALL_PREFIX/share/doc/yaml_debug/"
         return
@@ -195,7 +202,15 @@ install_files() {
     
     # 安装头文件
     print_status "安装头文件..."
-    cp -r include/* "$INSTALL_PREFIX/include/"
+    print_status "  目标位置: $INSTALL_PREFIX/include/"
+    print_status "  安装文件:"
+    for header_file in include/*.h; do
+        if [ -f "$header_file" ]; then
+            filename=$(basename "$header_file")
+            print_status "    - $filename"
+            cp "$header_file" "$INSTALL_PREFIX/include/"
+        fi
+    done
     
     # 安装CMake配置文件
     if [ -d "build" ]; then
@@ -329,15 +344,21 @@ show_usage_info() {
     echo "2. 直接使用:"
     echo "   #include <yaml_debug.h>"
     echo "   #include <yaml_integration.h>"
+    echo "   #include <yaml_scanner.h>"
     echo ""
-    echo "3. 示例代码位置:"
+    echo "3. 已安装的头文件:"
+    echo "   $INSTALL_PREFIX/include/yaml_debug.h          - 核心调试功能"
+    echo "   $INSTALL_PREFIX/include/yaml_integration.h    - 便捷集成接口"
+    echo "   $INSTALL_PREFIX/include/yaml_scanner.h        - 配置扫描和验证"
+    echo ""
+    echo "4. 示例代码位置:"
     echo "   $INSTALL_PREFIX/share/yaml_debug/examples/"
     echo ""
-    echo "4. 文档位置:"
+    echo "5. 文档位置:"
     echo "   $INSTALL_PREFIX/share/doc/yaml_debug/"
     echo ""
     if [ -f "$INSTALL_PREFIX/share/yaml_debug/uninstall.sh" ]; then
-        echo "5. 卸载:"
+        echo "6. 卸载:"
         echo "   $INSTALL_PREFIX/share/yaml_debug/uninstall.sh"
     fi
     echo ""
