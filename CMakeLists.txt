@@ -120,12 +120,42 @@ endif()
 if(YAML_DEBUG_BUILD_TESTS)
     enable_testing()
 
-    # 简单的集成测试
-    add_executable(integration_test tests/integration_test.cpp)
-    target_link_libraries(integration_test PRIVATE yaml_debug::yaml_debug)
+    # 检查测试文件是否存在
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration_test.cpp")
+        # 集成测试程序
+        add_executable(integration_test tests/integration_test.cpp)
+        target_link_libraries(integration_test PRIVATE yaml_debug::yaml_debug)
+        
+        # 添加到CTest
+        add_test(NAME integration_test COMMAND integration_test)
+        
+        # 设置测试工作目录
+        set_tests_properties(integration_test PROPERTIES
+            WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
+        )
+        
+        message(STATUS "Building yaml_debug integration tests")
+    else()
+        message(WARNING "测试文件 tests/integration_test.cpp 不存在，跳过测试构建")
+    endif()
 
-    add_test(NAME integration_test COMMAND integration_test)
-
+    # 添加示例程序作为测试 (如果构建了示例)
+    if(YAML_DEBUG_BUILD_EXAMPLES)
+        add_test(NAME example_basic_usage 
+                 COMMAND basic_usage
+                 WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/examples)
+        
+        add_test(NAME example_monitoring 
+                 COMMAND monitoring
+                 WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/examples)
+        
+        add_test(NAME example_schema_validation 
+                 COMMAND schema_validation
+                 WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/examples)
+        
+        message(STATUS "Added example programs as tests")
+    endif()
+    
     message(STATUS "Building yaml_debug tests")
 endif()
 
