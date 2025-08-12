@@ -48,6 +48,7 @@ public:
     std::string password = db_config["password"].as<std::string>("");
     int pool_size = db_config["pool"]["size"].as<int>(10);
     int timeout = db_config["pool"]["timeout"].as<int>(30);
+    (void)username; (void)password; (void)pool_size; (void)timeout; // 避免未使用变量警告
 
     std::cout << "  ✅ 数据库配置: " << host << ":" << port << "/" << database
               << std::endl;
@@ -67,6 +68,7 @@ public:
     bool enable_ssl = server_config["ssl"]["enabled"].as<bool>(false);
     std::string cert_file = server_config["ssl"]["cert"].as<std::string>("");
     std::string key_file = server_config["ssl"]["key"].as<std::string>("");
+    (void)enable_ssl; (void)cert_file; (void)key_file; // 避免未使用变量警告
 
     std::cout << "  ✅ 服务器配置: " << listen << ":" << port
               << " (workers: " << workers << ")" << std::endl;
@@ -85,6 +87,7 @@ public:
     std::string max_size =
         log_config["rotation"]["max_size"].as<std::string>("100MB");
     int max_files = log_config["rotation"]["max_files"].as<int>(10);
+    (void)max_size; (void)max_files; // 避免未使用变量警告
 
     std::cout << "  ✅ 日志配置: " << level << " -> " << file << std::endl;
   }
@@ -101,6 +104,7 @@ public:
         cache_config["redis"]["host"].as<std::string>("localhost");
     int port = cache_config["redis"]["port"].as<int>(6379);
     int db = cache_config["redis"]["db"].as<int>(0);
+    (void)host; (void)port; (void)db; // 避免未使用变量警告
 
     std::cout << "  ✅ 缓存配置: " << type << std::endl;
   }
@@ -117,6 +121,7 @@ public:
     auto payment_config = config_["services"]["payment"];
     std::string api_key = payment_config["api_key"].as<std::string>();
     std::string webhook_url = payment_config["webhook_url"].as<std::string>();
+    (void)smtp_host; (void)smtp_port; (void)api_key; (void)webhook_url; // 避免未使用变量警告
 
     std::cout << "  ✅ 外部服务配置完成" << std::endl;
   }

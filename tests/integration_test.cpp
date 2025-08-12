@@ -63,9 +63,11 @@ bool test_basic_api() {
         
         int port = config["database"]["port"].as<int>();
         assert(port == 5432);
+        (void)port; // 避免未使用变量警告
         
         bool enabled = config["database"]["enabled"].as<bool>();
         assert(enabled == true);
+        (void)enabled; // 避免未使用变量警告
         
         // 结束调试会话
         YAML_END_SESSION();
@@ -99,6 +101,7 @@ bool test_error_detection() {
         // 访问嵌套不存在的节点
         try {
             auto deep_missing = config["database"]["connection"]["pool"]["size"].as<int>();
+            (void)deep_missing; // 避免未使用变量警告
         } catch (...) {
             // 正常情况
         }
@@ -106,6 +109,7 @@ bool test_error_detection() {
         // 类型转换错误
         try {
             int invalid_conversion = config["database"]["host"].as<int>();
+            (void)invalid_conversion; // 避免未使用变量警告
         } catch (...) {
             // 正常情况：字符串转int应该失败
         }
@@ -146,6 +150,7 @@ bool test_complex_structures() {
         
         int deep_number = config["nested"]["level1"]["level2"]["number"].as<int>();
         assert(deep_number == 42);
+        (void)deep_number; // 避免未使用变量警告
         
         YAML_END_SESSION();
         

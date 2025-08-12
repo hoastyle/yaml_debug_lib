@@ -41,10 +41,12 @@ public:
 
     // 访问不存在的嵌套配置
     auto timeout = config["database"]["connection"]["timeout"].as<int>(30);
+    (void)timeout; // 避免未使用变量警告
 
     // 尝试错误的类型转换
     try {
       auto invalid_port = config["database"]["host"].as<int>(); // 类型错误
+      (void)invalid_port; // 避免未使用变量警告
     } catch (const std::exception &e) {
       std::cout << "捕获到预期的类型转换异常" << std::endl;
     }
