@@ -8,9 +8,12 @@
 
 #include <iostream>
 #include <string>
+#include <fstream>
 
 // 方案1: 最小化集成 - 只需定义一个宏
+#ifndef YAML_GLOBAL_DEBUG_MODE
 #define YAML_GLOBAL_DEBUG_MODE
+#endif
 #include "../include/yaml_integration.h"
 
 // 测试配置类 - 模拟现有项目中的配置处理逻辑
@@ -26,9 +29,8 @@ public:
   void load_from_yaml(const std::string &config_file) {
     std::cout << "📁 加载数据库配置..." << std::endl;
 
-    // 注意：这里使用的是 YAML::LoadFile，但由于YAML_GLOBAL_DEBUG_MODE
-    // 的存在，它实际上会自动使用 YamlDebug::DebugNode
-    auto config = YAML::LoadFile(config_file);
+    // 使用调试版本的LoadFile函数
+    auto config = YamlDebug::LoadFile(config_file);
 
     // 正常的配置访问 - 框架会自动记录所有问题
     host_ = config["database"]["host"].as<std::string>();

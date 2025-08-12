@@ -346,8 +346,9 @@ private:
     // 检查类型匹配
     if (node.Type() != schema.expected_type) {
       AccessIssue issue(
-          schema.path, "type_mismatch", "配置类型不匹配: " + schema.description,
-          get_type_name(schema.expected_type), get_type_name(node.Type()));
+          schema.path, "type_mismatch", 
+          "配置类型不匹配: " + schema.description + " (期望: " + 
+          get_type_name(schema.expected_type) + ", 实际: " + get_type_name(node.Type()) + ")");
       GlobalIssueCollector::record_issue(issue);
       return false;
     }

@@ -1,0 +1,15 @@
+
+# 测试配置文件
+database:
+  host: "localhost"
+  port: 3306
+  name: "test_db"
+  # 注意：这里故意缺少 'user' 字段来测试错误检测
+
+server:
+  listen: "0.0.0.0"
+  port: "8080"  # 注意：这是字符串，可能导致类型问题
+
+logging:
+  level: "info"
+  file: "/var/log/app.log"

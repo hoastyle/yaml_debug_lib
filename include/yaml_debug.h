@@ -57,8 +57,8 @@ struct AccessIssue {
   AccessIssue(const std::string &path_, const std::string &issue_type_,
               const std::string &message_, const std::string &file_ = "",
               int line_ = 0)
-      : path(path_), issue_type(issue_type_), message(message_), file(file_),
-        line(line_) {
+      : path(path_), issue_type(issue_type_), file(file_), line(line_),
+        message(message_) {
     timestamp = getCurrentTimestamp();
   }
 

@@ -1,0 +1,21 @@
+
+# 有各种问题的配置文件
+database:
+  host: "localhost"
+  port: "invalid_port"  # 类型错误：应该是数字
+  # 缺少必需的 username 字段
+  ssl: "invalid_ssl"    # 值不在允许范围内
+
+server:
+  listen: "0.0.0.0"
+  port: 99999          # 端口号超出范围
+  workers: -1          # 负数值
+  timeout: 5000        # 超出合理范围
+
+logging:
+  level: "verbose"     # 无效的日志级别
+  # 缺少必需的 file 字段
+  max_files: 200       # 超出范围
+
+# 完全缺少 cache 配置段
+# 完全缺少 features 配置段

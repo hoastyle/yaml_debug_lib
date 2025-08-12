@@ -14,7 +14,7 @@
 
 #include "yaml_debug.h"
 #include "yaml_scanner.h"
-#include <atexit>
+#include <cstdlib>
 #include <memory>
 
 namespace YamlDebug {
@@ -360,20 +360,7 @@ size_t PerformanceMonitor::access_count_ = 0;
  */
 #ifdef YAML_GLOBAL_DEBUG_MODE
 
-// 重定义YAML命名空间中的关键类型和函数
-namespace YAML {
-// 类型别名
-using Node = YamlDebug::DebugNode;
-
-// 函数别名
-inline YamlDebug::DebugNode LoadFile(const std::string &filename) {
-  return YamlDebug::LoadFile(filename);
-}
-
-inline YamlDebug::DebugNode Load(const std::string &input) {
-  return YamlDebug::Load(input);
-}
-} // namespace YAML
+// 全局模式下自动启动调试会话，但不重定义类型
 
 // 自动启动调试会话
 namespace {
