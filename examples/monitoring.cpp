@@ -113,14 +113,14 @@ public:
   void setup_external_services() {
     std::cout << "🔌 设置外部服务..." << std::endl;
 
-    // 访问可能不存在的服务配置
+    // 访问可能不存在的服务配置 - 使用安全的默认值访问
     auto email_config = config_["services"]["email"];
-    std::string smtp_host = email_config["smtp"]["host"].as<std::string>();
+    std::string smtp_host = email_config["smtp"]["host"].as<std::string>("localhost");
     int smtp_port = email_config["smtp"]["port"].as<int>(587);
 
     auto payment_config = config_["services"]["payment"];
-    std::string api_key = payment_config["api_key"].as<std::string>();
-    std::string webhook_url = payment_config["webhook_url"].as<std::string>();
+    std::string api_key = payment_config["api_key"].as<std::string>("test_key");
+    std::string webhook_url = payment_config["webhook_url"].as<std::string>("http://localhost/webhook");
     (void)smtp_host; (void)smtp_port; (void)api_key; (void)webhook_url; // 避免未使用变量警告
 
     std::cout << "  ✅ 外部服务配置完成" << std::endl;

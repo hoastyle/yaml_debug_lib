@@ -303,7 +303,7 @@ int main() {
 }
 EOF
     
-    if g++ -std=c++17 -I./include -lyaml-cpp "$temp_cpp" -o "/tmp/yaml_debug_include_test" 2>/dev/null; then
+    if g++ -std=c++17 -I./include "$temp_cpp" -o "/tmp/yaml_debug_include_test" $(pkg-config --libs yaml-cpp) 2>/dev/null; then
         if /tmp/yaml_debug_include_test >/dev/null 2>&1; then
             print_test_result "头文件包含" "PASS"
             log_test_result "头文件包含" "PASS" ""
@@ -330,7 +330,7 @@ project(test)
 
 set(CMAKE_CXX_STANDARD 17)
 
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../yaml_debug_lib" yaml_debug)
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/yaml_debug_lib" yaml_debug)
 
 add_executable(test main.cpp)
 target_link_libraries(test PRIVATE yaml_debug::yaml_debug)
@@ -407,7 +407,7 @@ int main() {
 }
 EOF
     
-    if g++ -std=c++17 -I./include -lyaml-cpp "$temp_cpp" -o "/tmp/yaml_debug_api_test" 2>/dev/null; then
+    if g++ -std=c++17 -I./include "$temp_cpp" -o "/tmp/yaml_debug_api_test" $(pkg-config --libs yaml-cpp) 2>/dev/null; then
         if /tmp/yaml_debug_api_test >/dev/null 2>&1; then
             print_test_result "API兼容性" "PASS"
             log_test_result "API兼容性" "PASS" ""
