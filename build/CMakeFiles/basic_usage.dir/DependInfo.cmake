@@ -12,6 +12,7 @@ set(CMAKE_CXX_COMPILER_ID "GNU")
 set(CMAKE_TARGET_DEFINITIONS_CXX
   "YAML_DEBUG_RELATIVE_PATH=\"../yaml_debug_lib/include/\""
   "YAML_GLOBAL_DEBUG_MODE"
+  "YAML_RELEASE_BUILD"
   )
 
 # The include file search paths:

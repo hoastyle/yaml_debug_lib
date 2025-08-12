@@ -117,7 +117,109 @@ int main() {
 
 ## 🛠️ 安装和构建
 
-### 方式一：使用CMake FetchContent（推荐）
+### 🚀 快速开始 (推荐)
+
+使用自动化脚本，一键完成所有操作：
+
+```bash
+# 1. 构建项目
+./scripts/build.sh
+
+# 2. 运行测试和示例
+./scripts/test.sh
+
+# 3. 安装到系统 (可选)
+sudo ./scripts/install.sh
+
+# 4. 集成到现有项目
+./scripts/integrate.sh /path/to/your/project
+```
+
+### 📋 脚本说明
+
+#### 🔨 构建脚本 (`scripts/build.sh`)
+```bash
+# 基本构建
+./scripts/build.sh
+
+# 调试构建，包含示例和测试
+./scripts/build.sh Debug ON ON OFF
+
+# 发布构建，启用栈跟踪支持
+./scripts/build.sh Release OFF OFF ON
+
+# 查看帮助
+./scripts/build.sh --help
+```
+
+**参数说明：**
+- `BUILD_TYPE`: Debug|Release|RelWithDebInfo|MinSizeRel
+- `BUILD_EXAMPLES`: ON|OFF (构建示例程序)
+- `BUILD_TESTS`: ON|OFF (构建测试程序)  
+- `ENABLE_STACKTRACE`: ON|OFF (启用栈跟踪支持)
+
+#### 🧪 测试脚本 (`scripts/test.sh`)
+```bash
+# 运行所有测试
+./scripts/test.sh
+
+# 仅运行示例程序
+./scripts/test.sh --type examples
+
+# 详细模式并生成报告
+./scripts/test.sh --verbose --report
+
+# 测试后清理临时文件
+./scripts/test.sh --cleanup
+
+# 查看帮助
+./scripts/test.sh --help
+```
+
+#### 📦 安装脚本 (`scripts/install.sh`)
+```bash
+# 系统安装 (需要sudo)
+sudo ./scripts/install.sh
+
+# 用户安装 (安装到 ~/.local)
+./scripts/install.sh --user
+
+# 自定义安装路径
+./scripts/install.sh --prefix /opt/yaml_debug
+
+# 强制重新安装
+sudo ./scripts/install.sh --force
+
+# 查看帮助
+./scripts/install.sh --help
+```
+
+#### 🔗 集成脚本 (`scripts/integrate.sh`)
+```bash
+# 子模块集成 (推荐)
+./scripts/integrate.sh /path/to/your/project
+
+# 源码复制集成
+./scripts/integrate.sh --mode copy ~/my_project
+
+# CMake FetchContent集成
+./scripts/integrate.sh --mode fetch ~/my_project
+
+# 不创建示例代码
+./scripts/integrate.sh --no-example ~/my_project
+
+# 查看帮助
+./scripts/integrate.sh --help
+```
+
+**集成模式说明：**
+- `submodule`: 使用git submodule添加依赖
+- `copy`: 直接复制源码到项目目录
+- `fetch`: 使用CMake FetchContent自动获取
+
+### 🛠️ 手动安装方式
+
+#### 方式一：使用CMake FetchContent
 
 ```cmake
 include(FetchContent)
@@ -132,7 +234,7 @@ FetchContent_MakeAvailable(yaml_debug)
 target_link_libraries(your_target PRIVATE yaml_debug::yaml_debug)
 ```
 
-### 方式二：作为子项目
+#### 方式二：作为子项目
 
 ```bash
 cd your_project
@@ -145,7 +247,7 @@ add_subdirectory(third_party/yaml_debug)
 target_link_libraries(your_target PRIVATE yaml_debug::yaml_debug)
 ```
 
-### 方式三：手动构建和安装
+#### 方式三：手动构建和安装
 
 ```bash
 git clone https://github.com/your-org/yaml-debug-lib.git

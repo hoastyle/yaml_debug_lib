@@ -1,1 +1,1 @@
-/usr/bin/c++  -Wall -Wextra -Wpedantic CMakeFiles/basic_usage.dir/examples/basic_usage.cpp.o -o examples/basic_usage  -Wl,-rpath,/usr/local/lib: /usr/local/lib/libyaml-cpp.so.0.6.2 
+/usr/bin/c++  -Wall -Wextra -Wpedantic -O3 -DNDEBUG -O3 -DNDEBUG CMakeFiles/basic_usage.dir/examples/basic_usage.cpp.o -o examples/basic_usage  -Wl,-rpath,/usr/local/lib: /usr/local/lib/libyaml-cpp.so.0.6.2 

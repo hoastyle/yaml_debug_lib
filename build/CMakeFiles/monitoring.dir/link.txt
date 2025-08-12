@@ -1,1 +1,1 @@
-/usr/bin/c++  -Wall -Wextra -Wpedantic CMakeFiles/monitoring.dir/examples/monitoring.cpp.o -o examples/monitoring  -Wl,-rpath,/usr/local/lib: /usr/local/lib/libyaml-cpp.so.0.6.2 
+/usr/bin/c++  -Wall -Wextra -Wpedantic -O3 -DNDEBUG -O3 -DNDEBUG CMakeFiles/monitoring.dir/examples/monitoring.cpp.o -o examples/monitoring  -Wl,-rpath,/usr/local/lib: /usr/local/lib/libyaml-cpp.so.0.6.2 
